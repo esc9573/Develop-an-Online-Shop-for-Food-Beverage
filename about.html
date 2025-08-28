@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Shop F&B</title>
+    <link rel="stylesheet" href="./css/css_all.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="left">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <nav id="navbar">
+            <div>
+                <i class="btn-group-lg"><a href="index.html" class="active">Home</a></i>
+                <i class="bi bi-basket-fill"><a href="./products.html">Products</a></i>
+                <a id="authLink" href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right">
+            <button id="logoutBtn" style="background-color:  #f6f3f0;"><img src="./assets/transparent_background__1_-removebg-preview.png"  alt="logout" title="Logout"></button>
+        </div>
+    </header>
+
+    <!-- About Section -->
+
+    <section class="story">
+        <div class="story-text">
+            <h2>Our Story</h2>
+            <p>We started as a small family kitchen. Today, we deliver premium sweets and drinks with love and care.</p>
+        </div>
+        <div class="story-img">
+            <img src="./assets/to explain.jpg" alt="Our Story">
+        </div>
+    </section>
+
+    <section class="mission">
+        <h2>Our Mission</h2>
+        <p>We bring people together with our traditional sweets and beverages, crafted with quality ingredients and care.</p>
+    </section>
+
+    <section class="values">
+        <div class="value-card">
+            <h3>Quality</h3>
+            <p>We use fresh ingredients from trusted suppliers to deliver top taste.</p>
+        </div>
+        <div class="value-card">
+            <h3>Tradition</h3>
+            <p>Our recipes follow authentic methods passed down through generations.</p>
+        </div>
+        <div class="value-card">
+            <h3>Sustainability</h3>
+            <p>We care about ethical sourcing and eco-friendly packaging.</p>
+        </div>
+    </section>
+
+    <section class="team">
+        <h2>Our Team</h2>
+        <div class="team-cards">
+            <div class="member">
+                <img src="./assets/Emily.jpg" alt="Emily">
+                <h4>Emily</h4>
+                <p>Founder & Chef</p>
+            </div>
+            <div class="member">
+                <img src="./assets/rofil1.jpg" alt="Marcus">
+                <h4>Marcus</h4>
+                <p>Operations</p>
+            </div>
+            <div class="member">
+                <img src="./assets/Sophia.jpg" alt="Sophia">
+                <h4>Sophia</h4>
+                <p>Product Designer</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Shop F&amp;B</h2>
+                <p>Your one-stop shop for fresh food & beverages.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <ul class="contact-list">
+                    <li>Email: <a href="mailto:zyadwled74@gmail.com">ziad@example.com</a></li>
+                    <li>LinkedIn: <a href="https://www.linkedin.com/in/ziad-sayed-051975306?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">linkedin.com/in/ziad-profile</a></li>
+                    <li>Phone: +20 1033007891</li>
+                    <li>Address: Cairo, Egypt</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shop F&amp;B. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const navDiv = document.querySelector('nav div');
+        toggle.addEventListener('click', () => {
+            navDiv.classList.toggle('show');
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authLink = document.getElementById('authLink');
+
+            if (!authLink) return; // لو مش موجود خلاص اخرج
+
+            // لو المستخدم مسجل دخول
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                authLink.textContent = 'Request';
+                authLink.href = './request.html';
+            } else {
+                authLink.textContent = 'Login';
+                authLink.href = './Login.html';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop F&B - Products</title>
+    <link rel="stylesheet" href="./css/products.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="left">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <nav id="navbar">
+            <div>
+                <i class="btn-group-lg"><a href="index.html" class="active">Home</a></i>
+                <i class="bi bi-basket-fill"><a href="./products.html">Products</a></i>
+                <a id="authLink" href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right">
+            <button id="logoutBtn" style="background-color:  #f6f3f0;"><img src="./assets/transparent_background__1_-removebg-preview.png"  alt="logout" title="Logout"></button>
+        </div>
+    </header>
+
+
+
+    <section class="three-pro">
+        <div class="menu-toggle">
+            <label for="all"><input type="radio" name="menu" id="all">All</label>
+            <label for="meals"><input type="radio" name="menu" id="meals" checked>Meals</label>
+
+
+            <label for="sweets"> <input type="radio" name="menu" id="sweets">Sweets</label>
+
+
+            <label for="drinks"> <input type="radio" name="menu" id="drinks">Drinks</label>
+
+
+        </div>
+
+        <h1>Our Products</h1>
+
+        <div id="meals-wrapper" class="products-wrapper">
+            <div class="card">
+                <img src="./assets/urger.jpg">
+                <h1>Beef Burger</h1>
+                <p>Ingredients: slice of meat, bread, tomatoes, and sauce</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+            <div class="card">
+                <img src="./assets/pizaa.jpg">
+                <h1>Pizza</h1>
+                <p>Ingredients: Dough with tomato sauce and some pepperoni slices</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+            <div class="card">
+                <img src="./assets/fish.jpg">
+                <h1>Fried Fish</h1>
+                <p>Ingredients: Fried tilapia fish in oil and sauce</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+        </div>
+
+        <div id="sweets-wrapper" class="products-wrapper hidden">
+            <div class="card">
+                <img src="./assets/balah.jpg">
+                <h1>Syrian dates</h1>
+                <p>Flour, oil, eggs, vanilla, fried in oil and dipped in syrup.</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+            <div class="card">
+                <img src="./assets/konava.jpeg">
+                <h1>Shami Kunafa</h1>
+                <p>Kunafa with ghee, nuts or cream, and syrup (sugar and water).</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+            <div class="card">
+                <img src="./assets/fish.jpg">
+                <h1>The woman's eyelashes</h1>
+                <p>Flour, semolina, ghee, eggs, vanilla, and syrup.</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+        </div>
+
+        <div id="drinks-wrapper" class="products-wrapper hidden">
+            <div class="card">
+                <img src="./assets/chocol10.jpg">
+                <h1>Milkshake</h1>
+                <p>Cold milk, ice cream, fruit or flavor, and sugar or honey.</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+
+            <div class="card">
+                <img src="./assets/tee.jpg">
+                <h1>Tea</h1>
+                <p>Boiling water, black tea, sugar to taste, mint possible.</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+            <div class="card">
+                <img src="./assets/manka.webp">
+                <h1>Mango</h1>
+                <p>Mango pieces mixed with ice in a cup</p>
+                <button class="buy-button"><a href="#">Buy now</a></button>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Shop F&amp;B</h2>
+                <p>Your one-stop shop for fresh food & beverages.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <ul class="contact-list">
+                    <li>Email: <a href="mailto:zyadwled74@gmail.com">ziad@example.com</a></li>
+                    <li>LinkedIn: <a href="https://www.linkedin.com/in/ziad-sayed-051975306" target="_blank">linkedin.com/in/ziad-profile</a></li>
+                    <li>Phone: +20 1033007891</li>
+                    <li>Address: Cairo, Egypt</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shop F&amp;B. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- نافذة منبثقة -->
+    <div class="modal" id="purchase-modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2>تفاصيل الشراء</h2>
+            <form id="purchase-form">
+                <label>الإيميل:</label>
+                <input type="email" required>
+
+                <label>العنوان:</label>
+                <input type="text" required>
+
+                <label>طريقة الدفع:</label>
+                <select id="payment-method" required>
+        <option value="">اختر</option>
+        <option value="cash">كاش</option>
+        <option value="visa">فيزا</option>
+      </select>
+
+                <div id="visa-fields" class="hidden">
+                    <label>رقم الفيزا:</label>
+                    <input type="text" id="visa-number" pattern="\d{16}" placeholder="16 رقم" required>
+
+                    <label>تاريخ الانتهاء:</label>
+                    <input type="month" required>
+
+                    <label>CVV:</label>
+                    <input type="text" pattern="\d{3}" required>
+                </div>
+
+                <button type="submit">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const navDiv = document.querySelector('nav div');
+        toggle.addEventListener('click', () => {
+            navDiv.classList.toggle('show');
+        });
+
+        const radios = document.querySelectorAll("input[name='menu']");
+        const meals = document.getElementById("meals-wrapper");
+        const sweets = document.getElementById("sweets-wrapper");
+        const drinks = document.getElementById("drinks-wrapper");
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                // أول حاجة نخفي الكل
+
+                meals.classList.add("hidden");
+                sweets.classList.add("hidden");
+                drinks.classList.add("hidden");
+
+                // بعدين نعرض حسب الاختيار
+                if (radio.id === "meals") {
+                    meals.classList.remove("hidden");
+                } else if (radio.id === "sweets") {
+                    sweets.classList.remove("hidden");
+                } else if (radio.id === "drinks") {
+                    drinks.classList.remove("hidden");
+                } else if (radio.id === "all") {
+                    meals.classList.remove("hidden");
+                    sweets.classList.remove("hidden");
+                    drinks.classList.remove("hidden");
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const authLink = document.getElementById('authLink');
+
+        // تحقق إذا كان المستخدم مسجل دخول
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            authLink.textContent = 'Request';
+            authLink.href = './request.html';
+        }
+    </script>
+    <script>
+        const purchaseButtons = document.querySelectorAll('.buy-button');
+
+        purchaseButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                const card = btn.closest('.card');
+                const product = {
+                    name: card.querySelector('h1').textContent,
+                    desc: card.querySelector('p').textContent,
+                    img: card.querySelector('img').src
+                };
+
+                // هات المنتجات المخزنة أو مصفوفة فاضية
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                // لو المنتج موجود بالفعل ما نكررش
+                let exists = cart.some(item => item.name === product.name);
+                if (!exists) {
+                    cart.push(product);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+
+                    // تغيير شكل الزرار
+                    btn.innerHTML = "<a href='#'>Added ✅</a>";
+                    btn.style.backgroundColor = "gray";
+                    btn.style.cursor = "not-allowed";
+                } else {
+                    alert("⚠️ المنتج ده موجود بالفعل في الطلبات");
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

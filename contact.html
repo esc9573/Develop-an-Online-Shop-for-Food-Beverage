@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>contact | Shop F&B</title>
+    <link rel="stylesheet" href="./css/css_all.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="left">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <nav id="navbar">
+            <div>
+                <i class="btn-group-lg"><a href="index.html" class="active">Home</a></i>
+                <i class="bi bi-basket-fill"><a href="./products.html">Products</a></i>
+                <a id="authLink" href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right">
+            <button id="logoutBtn" style="background-color:  #f6f3f0;"><img src="./assets/transparent_background__1_-removebg-preview.png"  alt="logout" title="Logout"></button>
+        </div>
+    </header>
+
+
+
+
+    <div class="contact-container">
+        <div class="contact-section">
+
+            <div class="form-card">
+                <h2>Send a Message</h2>
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="5" placeholder="Your Message"></textarea>
+                <button>Send</button>
+            </div>
+
+            <div class="info-card">
+                <h2>Get in Touch</h2>
+                <p>We're here to help with any questions about our products, orders, or special requests.</p>
+                <p><strong>Our Location:</strong><br>123 Flavor Street<br>Taste City, TC 12345</p>
+                <p><strong>Email Us:</strong><br>info@deliciousbites.com</p>
+                <p><strong>Call Us:</strong><br>(555) 123-4567</p>
+                <p><strong>Business Hours:</strong><br> Monday - Friday: 9:00 AM - 6:00 PM<br> Saturday: 10:00 AM - 4:00 PM<br> Sunday: Closed
+                </p>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h3>Find Us</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.27989133826!2d-74.2598756871535!3d40.69767006454943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c250b6b15cb1cb%3A0xbfaad8e4566b1581!2sFlavor%20Street%2C%20New%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1617724303731!5m2!1sen!2sus"
+                allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Shop F&amp;B</h2>
+                <p>Your one-stop shop for fresh food & beverages.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <ul class="contact-list">
+                    <li>Email: <a href="mailto:zyadwled74@gmail.com">ziad@example.com</a></li>
+                    <li>LinkedIn: <a href="https://www.linkedin.com/in/ziad-sayed-051975306?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">linkedin.com/in/ziad-profile</a></li>
+                    <li>Phone: +20 1033007891</li>
+                    <li>Address: Cairo, Egypt</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shop F&amp;B. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const navDiv = document.querySelector('nav div');
+        toggle.addEventListener('click', () => {
+            navDiv.classList.toggle('show');
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authLink = document.getElementById('authLink');
+
+            if (!authLink) return; // لو مش موجود خلاص اخرج
+
+            // لو المستخدم مسجل دخول
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                authLink.textContent = 'Request';
+                authLink.href = './request.html';
+            } else {
+                authLink.textContent = 'Login';
+                authLink.href = './Login.html';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

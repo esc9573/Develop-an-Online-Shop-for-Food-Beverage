@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requests - Shop F&B</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .cart-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+        
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .delete {
+            background: crimson;
+            color: #fff;
+        }
+        
+        .buy {
+            background: seagreen;
+            color: #fff;
+        }
+        /* المودال */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            position: relative;
+        }
+        
+        .modal-content h2 {
+            margin-top: 0;
+        }
+        
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: red;
+        }
+        
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        img {
+            image-rendering: crisp-edges;
+            animation: fadeIn 3s ease-in-out;
+        }
+        /* الشكل العام للهيدر */
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background-color: #f6f3f0;
+            flex-wrap: wrap;
+        }
+        
+        .left h1 {
+            font-size: 24px;
+        }
+        
+        nav div {
+            display: flex;
+            gap: 10px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .right img {
+            width: 50px;
+            height: 5vh;
+        }
+        
+        .right button {
+            background-color: #f6f3f0;
+            font-size: 1px;
+            height: 1px;
+        }
+        
+        header .color-nav {
+            color: #d62828;
+        }
+        
+        header .active {
+            color: #d62828;
+        }
+        
+        header a:hover {
+            color: #d62828;
+        }
+        
+        .adminp {}
+        
+        .menu-toggle {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 1000px) {
+            nav div {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                /* هنظهره بالجاڤا */
+                margin-top: 15px;
+            }
+            nav div.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .right {
+                display: none;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="left ">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+
+        <nav id="navbar ">
+            <div>
+                <a href="index.html" class="active">Home</a>
+                <a href="./products.html">Products</a>
+                <a id="authLink" href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right ">
+            <img src="./assets/transparent_background__1_-removebg-preview.png" alt="logo">
+        </div>
+    </header>
+    <h1>Requests</h1>
+    <div id="cart"></div>
+
+
+    <div class="modal" id="purchase-modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2> Pruchase details</h2>
+            <p id="selected-product"></p>
+            <form id="purchase-form">
+                <label>email:</label>
+                <input type="email" required>
+
+                <label>Addrees:</label>
+                <input type="text" required>
+
+                <label> road bay:</label>
+                <select id="payment-method" required>
+          <option value="">اختر</option>
+          <option value="cash">كاش</option>
+          <option value="visa">فيزا</option>
+        </select>
+
+                <div id="visa-fields" class="hidden">
+                    <label> Visa Number:</label>
+                    <input type="text" pattern="\d{16}" placeholder="16 رقم">
+
+                    <label>Expiration date :</label>
+                    <input type="month">
+
+                    <label>CVV:</label>
+                    <input type="text" pattern="\d{3}">
+                </div>
+
+                <button type="submit">Confirm order </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const cartContainer = document.getElementById("cart");
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let currentProduct = null;
+
+        function renderCart() {
+            cartContainer.innerHTML = "";
+            if (cart.length === 0) {
+                cartContainer.innerHTML = "<p>NO products found   </p>";
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const div = document.createElement("div");
+                div.className = "cart-item";
+                div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-info">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div>
+            <button class="delete" onclick="removeItem(${index})">Delete</button>
+            <button class="buy" onclick="checkout(${index})">Buy</button>
+          </div>
+        `;
+                cartContainer.appendChild(div);
+            });
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+
+        const modal = document.getElementById('purchase-modal');
+        const closeModal = document.getElementById('close-modal');
+        const paymentMethod = document.getElementById('payment-method');
+        const visaFields = document.getElementById('visa-fields');
+        const form = document.getElementById('purchase-form');
+        const selectedProduct = document.getElementById("selected-product");
+
+        function checkout(index) {
+            currentProduct = cart[index];
+            selectedProduct.textContent = "You Buy : " + currentProduct.name;
+            modal.style.display = 'flex';
+        }
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            form.reset();
+            visaFields.classList.add('hidden');
+        });
+
+        paymentMethod.addEventListener('change', () => {
+            if (paymentMethod.value === 'visa') {
+                visaFields.classList.remove('hidden');
+                visaFields.querySelectorAll('input').forEach(input => input.required = true);
+            } else {
+                visaFields.classList.add('hidden');
+                visaFields.querySelectorAll('input').forEach(input => input.required = false);
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Confirmed succesfully    : " + currentProduct.name);
+            modal.style.display = 'none';
+            form.reset();
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                form.reset();
+                visaFields.classList.add('hidden');
+            }
+        });
+
+        renderCart();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.href = './index.html';
+                });
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authLink = document.getElementById('authLink');
+
+            if (!authLink) return; // لو مش موجود خلاص اخرج
+
+            // لو المستخدم مسجل دخول
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                authLink.textContent = style = 'Request';
+                authLink.href = './request.html';
+            } else {
+                authLink.textContent = 'Login';
+                authLink.href = './Login.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

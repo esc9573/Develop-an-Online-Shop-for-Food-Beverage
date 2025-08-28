@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/transparent_background__1_-removebg-preview.png">
+    <title>admin panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: rgba(170, 170, 170, 0.623);
+        }
+        /* الشكل العام للهيدر */
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background-color: #f6f3f0;
+            flex-wrap: wrap;
+        }
+        
+        .left h1 {
+            font-size: 24px;
+        }
+        
+        nav div {
+            display: flex;
+            gap: 10px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .right img {
+            width: 50px;
+            height: auto;
+        }
+        
+        header .color-nav {
+            color: #d62828;
+        }
+        
+        header .active {
+            color: #d62828;
+        }
+        
+        header a:hover {
+            color: #d62828;
+        }
+        
+        .adminp {}
+        /* زر المينيو */
+        
+        .menu-toggle {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        /* ريسبونسيف */
+        
+        @media (max-width: 1000px) {
+            nav div {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                /* هنظهره بالجاڤا */
+                margin-top: 15px;
+            }
+            nav div.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .right {
+                display: none;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        .ee {
+            display: block;
+            background-color: bisque;
+            margin: 10px;
+        }
+        
+        .ee h1 {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .ee hr {
+            color: aquamarine;
+            background-color: aqua;
+        }
+        
+        li {
+            text-align: center;
+            color: black;
+            font-size: 24px;
+            text-decoration: none;
+        }
+        
+        button {
+            padding: 10px;
+            background-color: rgb(145, 23, 23);
+            border-radius: 20px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="left ">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <nav id="navbar">
+            <div>
+                <i class="btn-group-lg"><a href="index.html" class="active">Home</a></i>
+                <i class="bi bi-basket-fill"><a href="./products.html">Products</a></i>
+                <a id="authLink" href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right">
+            <img src="./assets/transparent_background__1_-removebg-preview.png" alt="logo">
+        </div>
+    </header>
+
+    <section class="ee">
+        <h1>Welcome Admin</h1>
+        <hr>
+        <h3>Users Menu</h3>
+        <ul id="userlist"></ul>
+    </section>
+    <script>
+        const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (!loggedInUser || loggedInUser.email !== "admin@example.com") {
+            alert("Not allowed to access admin panel");
+            window.location = "./Login.html";
+        }
+
+        function loadUsers() {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            const list = document.getElementById("userlist");
+            list.innerHTML = "";
+
+            users.forEach((user, index) => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `${user.name} - ${user.email}`;
+
+                if (user.email !== "admin@example.com") {
+                    const deleteButton = document.createElement("button");
+                    deleteButton.textContent = "Delete";
+                    deleteButton.onclick = function() {
+                        deleteUser(index);
+                    };
+                    listItem.appendChild(deleteButton);
+                } else {
+                    listItem.innerHTML += " (Admin)";
+                }
+
+                list.appendChild(listItem);
+            });
+        }
+
+        function deleteUser(index) {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            if (users[index].email === "admin@example.com") {
+                alert("Cannot delete admin account");
+                return;
+            }
+
+            users.splice(index, 1);
+            localStorage.setItem("users", JSON.stringify(users));
+            loadUsers();
+        }
+
+
+        loadUsers();
+    </script>
+    <script>
+        const authLink = document.getElementById('authLink');
+
+        // تحقق إذا كان المستخدم مسجل دخول
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            authLink.textContent = 'Request';
+            authLink.href = './request.html';
+        }
+    </script>
+</body>
+
+</html>

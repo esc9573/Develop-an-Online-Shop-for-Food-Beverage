@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    color: #333;
+    line-height: 1.6;
+}
+
+img {
+    image-rendering: crisp-edges;
+    animation: fadeIn 3s ease-in-out;
+}
+
+
+/* الشكل العام للهيدر */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: #f6f3f0;
+    flex-wrap: wrap;
+}
+
+.left h1 {
+    font-size: 24px;
+}
+
+nav div {
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.right img {
+    width: 50px;
+    height: 5vh;
+}
+
+.right button {
+    background-color: #f6f3f0;
+    font-size: 1px;
+    height: 1px;
+}
+
+header .color-nav {
+    color: #d62828;
+}
+
+header .active {
+    color: #d62828;
+}
+
+header a:hover {
+    color: #d62828;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    color: #333;
+    line-height: 1.6;
+}
+
+img {
+    image-rendering: crisp-edges;
+    animation: fadeIn 3s ease-in-out;
+}
+
+
+/* زر المينيو */
+
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* ريسبونسيف */
+
+@media (max-width: 1000px) {
+    nav div {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+        /* هنظهره بالجاڤا */
+        margin-top: 15px;
+    }
+    nav div.show {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .right {
+        display: none;
+    }
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

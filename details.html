@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>details | Shop F&B</title>
+
+</head>
+
+<body>
+
+    <section> <button onclick="printNumbers()"> click</button></section>
+
+
+    <script>
+        alert("Welcome to first site");
+
+
+        //2
+        function exchange(egypt) {
+            let dollar = 0.03235;
+            return +(egypt * dollar).toFixed(2);
+
+        }
+        console.log(exchange(2000));
+        console.log(exchange(340));
+        //3
+        function printNumbers() {
+            for (let i = 1; i <= 20; i++) {
+                if (i % 2 === 0) {
+                    console.log("I'm even");
+                } else {
+                    console.log(i);
+                }
+            }
+        }
+
+
+        //4
+        let firstName = prompt("enter your first name:");
+        while (!isNaN(firstName)) {
+            firstName = prompt("Ffrst name should be characters only:");
+        }
+
+        let birthYear = +prompt("enter your birth year:");
+        while (birthYear <= 1900 || isNaN(birthYear)) {
+            birthYear = +prompt("birth year must be > 1900:");
+        }
+
+        let mobile = prompt("enter your mobile number:");
+        while (isNaN(mobile) || mobile.length !== 11) {
+            mobile = prompt("Mobile must be number of length 11:");
+        }
+
+        let color = prompt("enter your color (red, green, blue):").toLowerCase();
+        while (!["red", "green", "blue"].includes(color)) {
+            color = prompt("color must be red, green or blue:").toLowerCase();
+        }
+        let currentYear = new Date().getFullYear();
+        let age = currentYear - birthYear;
+
+        document.body.innerHTML = `
+    <h1 style="color:${color}">Welcome dear ${firstName}</h1>
+    <p style="color:${color}">Your age is ${age}</p>
+    <p style="color:${color}">Your mobile is ${mobile}</p>
+`;
+        //5
+        function equalFunc(a, b, c) {
+            if (a === b && b === c) return 3;
+            else if (a === b || a === c || b === c) return 2;
+            else return 0;
+        }
+        console.log(equalFunc(3, 4, 3));
+        console.log(equalFunc(1, 1, 1));
+        console.log(equalFunc(3, 4, 1));
+
+
+        //6
+        let sum = 0;
+
+        while (true) {
+            let input = prompt("enter number");
+
+
+            if (isNaN(input)) {
+                alert("   ener number correct ");
+                continue;
+            }
+
+            let num = Number(input);
+
+
+            if (num === 0) {
+                break;
+            }
+
+
+            sum += num;
+
+
+            if (sum > 50) {
+                break;
+            }
+        }
+
+        alert(`Grand total ${sum}`);
+
+        //7
+        let message = prompt("Enter your message:");
+
+        for (let i = 1; i <= 6; i++) {
+            document.body.innerHTML += `<h${i}>${message}</h${i}>`;
+        }
+    </script>
+</body>
+
+</html>

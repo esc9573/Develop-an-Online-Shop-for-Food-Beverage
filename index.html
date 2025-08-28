@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="./assets/transparent_background__1_-removebg-preview.png">
+    <title>Shop F&B - Home</title>
+    <link rel="stylesheet" href="./css/css_all.css">
+    <link rel="stylesheet" href="./css/bootstrap-5.3.7-dist/css/bootstrap.css">
+
+
+</head>
+
+<body>
+
+
+    <header>
+        <div class="left ">
+            <h1 class="nav-h">Shop <span class="color-nav">F&B</span></h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+
+        <nav id="navbar ">
+            <div>
+
+                <i class="btn-group-lg">   <a href="index.html" class="active">Home</a></i>
+
+                <i class="bi bi-basket-fill"> <a href="./products.html">Products</a></i>
+                <a href="./Login.html">Login</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <div class="right ">
+            <img src="./assets/transparent_background__1_-removebg-preview.png" alt="logo">
+        </div>
+    </header>
+
+
+    <main class="col-md-12 col-lg-12 col-sm-none align-items-center">
+        <section class="one-pro ">
+            <img src="./assets/index_home.jpg" class="home-img " alt="background" id="slider-img">
+            <div class="content">
+                <h1 class="hint-h">Welcome to the store</h1>
+                <p class="hint-p">Discover our delicious food and beverage selection, crafted with passion.</p>
+                <div class="button-group">
+                    <button><a href="./products.html">Show More</a></button>
+                    <button><a href="#">Learn More</a></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="two-pro">
+            <diV class="left-img"><img src="./assets/to explain.jpg" loading="eager" alt="to explain"></diV>
+            <div class="right-explain">
+                <h1>Why we opened?</h1>
+                <p>Speed of Delivery: We guarantee fast delivery of your order, arriving within minutes. Best Quality: We carefully select the finest ingredients to ensure high quality in every product we offer. Variety of Choices: We offer a wide range
+                    of foods and beverages to suit all tastes. Ease of Use: Our website is designed to be user-friendly, making the ordering process convenient and seamless. Excellent Customer Service: Our team is always available to assist you and answer
+                    your questions.</p>
+            </div>
+        </section>
+        <section class="three-pro">
+            <h1>Featured Products</h1>
+            <div>
+                <div class="card">
+                    <img src="./assets/urger.jpg">
+                    <h1>Beef burger </h1>
+                    <p>Ingredients: slice of meat, bread, tomatoes, and sauce</p>
+                    <button><a href="./products.html">Buy now</a></button>
+                </div>
+                <div class="card">
+                    <img src="./assets/pizaa.jpg">
+                    <h1>Pizza </h1>
+                    <p>Ingredients:Dough with tomato sauce and some pepperoni slices</p>
+                    <button><a href="./products.html">Buy now</a></button>
+                </div>
+                <div class="card ">
+                    <img src="./assets/fish.jpg">
+                    <h1>Fried fish </h1>
+                    <p>Ingredients: Fried tilapia fish in oil and sauce</p>
+                    <button class="btn-primary"><a href="./products.html">Buy now</a></button>
+                </div>
+            </div>
+        </section>
+        <section class="four-pro">
+            <h1>Customer opinion</h1>
+            <div>
+                <div class="card-cus">
+                    <p>The quality of these products is outstanding. Every item I've tried has exceeded my expectations. Their attention to detail and commitment to quality ingredients is evident in every bite.</p>
+                    <div class="info">
+                        <img src="" alt="User">
+                        <div class="info-text">
+                            <p>Ziad Waleed</p>
+                            <p>Loyal Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-cus">
+                    <p>The quality of these products is outstanding. Every item I've tried has exceeded my expectations. Their attention to detail and commitment to quality ingredients is evident in every bite.</p>
+                    <div class="info">
+                        <img src="" alt="User">
+                        <div class="info-text">
+                            <p>Ziad Waleed</p>
+                            <p>Loyal Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Shop F&amp;B</h2>
+                <p>Your one-stop shop for fresh food & beverages.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./products.html">Products</a></li>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="index.html" class="adminp">admin</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <ul class="contact-list">
+                    <li>Email: <a href="mailto:zyadwled74@gmail.com">ziad@example.com</a></li>
+                    <li>LinkedIn: <a href="https://www.linkedin.com/in/ziad-sayed-051975306?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">linkedin.com/in/ziad-profile</a></li>
+                    <li>Phone: +20 1033007891</li>
+                    <li>Address: Cairo, Egypt</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shop F&amp;B. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/bootstrap.js"></script>
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const navDiv = document.querySelector('nav div');
+        toggle.addEventListener('click', () => {
+            navDiv.classList.toggle('show');
+        });
+    </script>
+
+    <script>
+        const sliderImg = document.getElementById('slider-img');
+
+
+        const images = [
+            "./assets/index_home.jpg",
+            "./assets/home2.jpg",
+            "./assets/home3.jpg"
+        ];
+
+        let i = 0;
+
+        setInterval(() => {
+            i = (i + 1) % images.length;
+            sliderImg.src = images[i];
+        }, 5000);
+    </script>
+    <script>
+        const authLink = document.getElementById('authLink');
+
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            authLink.textContent = 'Request';
+            authLink.href = './request.html';
+        }
+    </script>
+
+
+</body>
+
+</html>
